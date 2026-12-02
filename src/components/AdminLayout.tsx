@@ -11,6 +11,8 @@ import {
 import api from '../lib/api';
 import toast from 'react-hot-toast';
 import { formatCurrency } from '../lib/utils';
+import { DemoBanner } from './DemoBanner';
+import { IS_DEMO_MODE, BRAND } from '../config/demo';
 
 interface NavItem {
   path: string;
@@ -153,15 +155,15 @@ export const AdminLayout: React.FC = () => {
         isDark ? 'border-slate-700/50' : 'border-slate-200'
       }`}>
         <div className="w-10 h-10 rounded-xl overflow-hidden shadow-lg flex-shrink-0">
-          <img src="/images/logo.png" alt="Logo" className="w-full h-full object-cover" />
+          <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="Logo" className="w-full h-full object-cover" />
         </div>
         {!sidebarCollapsed && (
           <div className="flex-1 min-w-0">
             <h1 className={`text-lg font-bold truncate ${
               isDark ? 'text-white' : 'text-slate-900'
-            }`}>Ultra Smart</h1>
+            }`}>{IS_DEMO_MODE ? 'Nova Tech POS' : 'Ultra Smart'}</h1>
             <p className={`text-xs truncate ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-              {shop?.name || 'POS System'}
+              {shop?.name || (IS_DEMO_MODE ? BRAND : 'POS System')}
             </p>
           </div>
         )}
@@ -252,6 +254,7 @@ export const AdminLayout: React.FC = () => {
       <div className={`transition-all duration-300 ${
         isMobile ? 'ml-0' : sidebarCollapsed ? 'ml-[72px]' : 'ml-64'
       }`}>
+        <DemoBanner />
         {/* Top bar */}
         <header className={`sticky top-0 z-30 px-4 lg:px-6 py-3 flex items-center justify-between backdrop-blur-xl ${
           isDark

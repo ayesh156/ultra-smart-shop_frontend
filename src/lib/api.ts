@@ -1,6 +1,8 @@
 import axios from 'axios';
 import type { AxiosInstance, InternalAxiosRequestConfig, AxiosError, AxiosResponse } from 'axios';
 import toast from 'react-hot-toast';
+import { IS_DEMO_MODE } from '../config/demo';
+import { demoAdapter } from './demoApiAdapter';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001/api/v1';
 
@@ -105,6 +107,7 @@ const api: AxiosInstance = axios.create({
   baseURL: API_URL,
   withCredentials: true,
   headers: { 'Content-Type': 'application/json' },
+  ...(IS_DEMO_MODE ? { adapter: demoAdapter } : {}),
 });
 
 // Flag to prevent multiple simultaneous refresh attempts
@@ -142,6 +145,11 @@ api.interceptors.response.use(
   async (error: AxiosError<{ success: boolean; message: string; code?: string }>) => {
     const originalRequest = error.config as InternalAxiosRequestConfig & { _retry?: boolean };
     const status = error.response?.status;
+
+    // Never trigger logout/redirect in Demo Mode
+    if (IS_DEMO_MODE) {
+      return Promise.reject(error);
+    }
 
     // Only handle 401 (not refresh/login requests themselves)
     if (

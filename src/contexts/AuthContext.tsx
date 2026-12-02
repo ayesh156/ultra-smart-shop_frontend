@@ -1,4 +1,11 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from 'react';
+import {
+  IS_DEMO_MODE,
+  DEMO_USER,
+  DEMO_SHOP,
+  DEMO_ACCESS_TOKEN,
+  DEMO_REFRESH_TOKEN,
+} from '../config/demo';
 import api, {
   setAccessToken,
   getAccessToken,
@@ -66,11 +73,20 @@ type CashierAction =
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [user, setUser] = useState<User | null>(null);
-  const [shop, setShop] = useState<Shop | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [user, setUser] = useState<User | null>(() => {
+    if (IS_DEMO_MODE) {
+      setAccessToken(DEMO_ACCESS_TOKEN);
+      setRefreshToken(DEMO_REFRESH_TOKEN);
+      setCachedUser(DEMO_USER);
+      setCachedShop(DEMO_SHOP);
+      return DEMO_USER;
+    }
+    return null;
+  });
+  const [shop, setShop] = useState<Shop | null>(() => (IS_DEMO_MODE ? DEMO_SHOP : null));
+  const [isLoading, setIsLoading] = useState(() => !IS_DEMO_MODE);
 
-  const isAuthenticated = user !== null && getAccessToken() !== null;
+  const isAuthenticated = user !== null && (IS_DEMO_MODE || getAccessToken() !== null);
 
   // Listen for silent logout event from api interceptor (when session expires mid-use)
   useEffect(() => {
@@ -88,6 +104,11 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   // Restore session on mount — instant from cache, async validation in background
   useEffect(() => {
+    if (IS_DEMO_MODE) {
+      setIsLoading(false);
+      return;
+    }
+
     const restoreSession = async () => {
       try {
         const token = getAccessToken();

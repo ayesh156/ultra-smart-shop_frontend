@@ -1,0 +1,35 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/demo/smart-pos",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/demo/smart-pos/assets/(.*)",
+      "destination": "/assets/$1"
+    },
+    {
+      "source": "/demo/smart-pos/images/(.*)",
+      "destination": "/images/$1"
+    },
+    {
+      "source": "/demo/smart-pos/favicon.svg",
+      "destination": "/favicon.svg"
+    },
+    {
+      "source": "/demo/smart-pos",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/demo/smart-pos/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/demo/smart-pos/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

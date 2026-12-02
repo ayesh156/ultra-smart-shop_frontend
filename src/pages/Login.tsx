@@ -46,7 +46,7 @@ export const Login: React.FC = () => {
         <div className="relative z-10 flex flex-col justify-center px-12 xl:px-20">
           <div className="mb-8">
             <div className="w-16 h-16 rounded-2xl overflow-hidden shadow-2xl shadow-emerald-500/30 mb-6 ring-2 ring-emerald-500/20">
-              <img src="/images/logo.png" alt="Logo" className="w-full h-full object-cover" />
+              <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="Logo" className="w-full h-full object-cover" />
             </div>
             <h2 className="text-4xl xl:text-5xl font-extrabold text-white leading-tight">
               Ultra Smart<br />
@@ -84,7 +84,7 @@ export const Login: React.FC = () => {
           {/* Mobile logo */}
           <div className="flex flex-col items-center mb-10 lg:hidden">
             <div className="w-20 h-20 rounded-2xl overflow-hidden shadow-2xl shadow-emerald-500/30 mb-4 ring-2 ring-emerald-500/20">
-              <img src="/images/logo.png" alt="Logo" className="w-full h-full object-cover" />
+              <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="Logo" className="w-full h-full object-cover" />
             </div>
             <h1 className="text-2xl font-bold text-white">Ultra Smart</h1>
             <p className="text-slate-400 mt-1 text-sm">Shop Management System</p>
